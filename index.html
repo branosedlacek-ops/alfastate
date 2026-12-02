@@ -74,6 +74,13 @@
   .venues .v .cap{padding:16px 20px 18px;font-weight:600;letter-spacing:.02em;transition:.25s}
   .venues .v .cap span{display:block;color:var(--gold);font-family:Georgia,serif;font-size:.85rem;margin-bottom:2px}
   .venues .v:hover .cap{color:var(--gold-l)}
+  .ph{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .venues .v .ph svg{border-bottom:0}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .venues .v:hover .ph img{transform:scale(1.05)}
+  .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,10,11,.55));pointer-events:none}
+  .credit{margin-top:18px;font-size:.78rem;color:var(--muted)}
+  .credit a{color:var(--gold-l);text-decoration:underline;text-underline-offset:3px}
   .il .s{fill:none;stroke:#c9a24b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .il .f{fill:rgba(201,162,75,.15);stroke:#c9a24b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .il .g{stroke:#7a6730}
@@ -262,6 +269,8 @@
       <p class="lead">Automatic massage chairs fit wherever people wait, travel or recover.</p>
       <div class="venues">
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1761588839157-6e301a6ba0de?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Busy airport terminal waiting area" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of an airport terminal with control tower and aircraft">
           <path class="s g" stroke-dasharray="3 7" d="M8 104 Q40 96 74 78"/>
           <line class="s g" x1="0" y1="168" x2="320" y2="168"/>
@@ -280,9 +289,12 @@
             <path class="s g" d="M18 0 H34 M2 0 H12 M-14 0 H-4"/>
           </g>
         </svg>
+          </div>
           <div class="cap"><span>01</span>Airports</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1777869659514-3954c4e51b32?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Modern train at a station platform" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a train at a station platform under a canopy">
           <path class="f" d="M10 48 H310 L296 62 H24 Z"/>
           <path class="s g" d="M60 62 V162 M160 62 V162 M260 62 V162"/>
@@ -296,9 +308,12 @@
           <rect class="f" x="0" y="162" width="320" height="8"/>
           <line class="s g" x1="0" y1="186" x2="320" y2="186"/>
         </svg>
+          </div>
           <div class="cap"><span>02</span>Train &amp; bus stations</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1774192621035-20d11389f781?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Elegant hotel lobby with modern seating" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a hotel building with entrance canopy">
           <line class="s g" x1="0" y1="172" x2="320" y2="172"/>
           <rect class="f" x="36" y="100" width="64" height="72"/>
@@ -311,9 +326,12 @@
           <path class="f" d="M136 146 H194 L188 134 H142 Z"/>
           <polygon class="d" points="165,16 167.6,22 174,22.4 169,26.6 170.7,33 165,29.5 159.3,33 161,26.6 156,22.4 162.4,22"/>
         </svg>
+          </div>
           <div class="cap"><span>03</span>Hotels</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1776886099265-6366478b341b?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Modern waiting room with white chairs and plants" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a waiting room with a row of seats and a wall clock">
           <line class="s g" x1="0" y1="170" x2="320" y2="170"/>
           <circle class="f" cx="160" cy="48" r="17"/><path class="s" d="M160 48 V37 M160 48 L168 53"/><circle class="d" cx="160" cy="48" r="2"/>
@@ -323,9 +341,12 @@
           <path class="f" d="M37 150 C22 130 24 112 37 102 C50 112 52 130 37 150 Z"/>
           <path class="s" d="M37 150 C50 142 60 132 58 120"/>
         </svg>
+          </div>
           <div class="cap"><span>04</span>Waiting rooms</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1773924093206-9a433a14bb44?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Relaxing lounge chairs in a sunlit spa room" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a wellness centre with lotus flower, stacked stones and bamboo">
           <path class="s g" d="M20 166 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
           <path class="s g" d="M5 180 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
@@ -340,9 +361,12 @@
           <ellipse class="f" cx="262" cy="140" rx="21" ry="7"/>
           <ellipse class="f" cx="262" cy="128" rx="14" ry="5"/>
         </svg>
+          </div>
           <div class="cap"><span>05</span>Wellness centres</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1758448756350-3d0eec02ba37?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Modern gym with exercise equipment" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a gym with barbell, rack, bench and kettlebell">
           <line class="s g" x1="0" y1="172" x2="320" y2="172"/>
           <path class="s g" d="M104 70 V172 M216 70 V172"/>
@@ -356,9 +380,12 @@
           <path class="s" d="M244 156 H286"/>
           <rect class="f" x="236" y="146" width="8" height="20" rx="2"/><rect class="f" x="286" y="146" width="8" height="20" rx="2"/>
         </svg>
+          </div>
           <div class="cap"><span>06</span>Gyms</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1561917488-91aa9bc0a3a7?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Indoor sports arena" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a sports stadium seen from above with running track and pitch">
           <rect class="f" x="30" y="30" width="260" height="140" rx="70"/>
           <rect class="s g" x="42" y="42" width="236" height="116" rx="58"/>
@@ -369,9 +396,12 @@
           <rect class="s g" x="80" y="84" width="22" height="32"/><rect class="s g" x="218" y="84" width="22" height="32"/>
           <circle class="d" cx="160" cy="100" r="2"/>
         </svg>
+          </div>
           <div class="cap"><span>07</span>Sports facilities</div>
         </div>
         <div class="v">
+          <div class="ph">
+          <img src="https://images.unsplash.com/photo-1758448501002-8c7bb7a7d9ff?auto=format&amp;fit=crop&amp;w=640&amp;h=400&amp;q=75" width="640" height="400" alt="Modern shopping mall interior with escalators and storefronts" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
           <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Illustration of a shopping centre with a glass entrance atrium">
           <line class="s g" x1="0" y1="172" x2="320" y2="172"/>
           <rect class="f" x="30" y="76" width="260" height="96"/>
@@ -383,9 +413,11 @@
           <rect class="s" x="220" y="104" width="58" height="46" rx="2"/><path class="s g" d="M220 114 H278"/>
           <polygon class="d" points="160,18 162.4,24 168.6,24.4 163.8,28.4 165.4,34.6 160,31.2 154.6,34.6 156.2,28.4 151.4,24.4 157.6,24"/>
         </svg>
+          </div>
           <div class="cap"><span>08</span>Other high-traffic locations</div>
         </div>
       </div>
+      <p class="credit">Photos: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a> – Spencer Plouzek, John Cameron, Josh Hild, Amelia Lowell, Virginia Marinova, Aalo Lens, Anders Krøgh Jørgensen. Illustrative images.</p>
     </div>
   </section>
 
@@ -629,6 +661,7 @@
       </ul>
       <p style="margin-top:10px">The contact form on this page does not store your data on the website. On submission it prepares an e-mail in your own e-mail application, which you send yourself to <a href="mailto:info@alfastate.sk">info@alfastate.sk</a>. Your data is therefore processed by your e-mail provider and ours once the message is sent. <span class="todo">If a form-handling service is connected, name the provider here.</span></p>
       <p style="margin-top:10px">Images on this page are loaded from the content delivery network <span class="todo">cdn.myshoptet.com</span> (operated by Shoptet, a.s.). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the content (legitimate interest, Art. 6(1)(f) GDPR).</p>
+      <p style="margin-top:10px">Photographs in the “Ideal locations” section are loaded from the image service images.unsplash.com (Unsplash, a Getty Images company). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the images (legitimate interest, Art. 6(1)(f) GDPR). No referrer information is sent.</p>
 
 
       <h3>4. Transfers outside the EU/EEA</h3>
