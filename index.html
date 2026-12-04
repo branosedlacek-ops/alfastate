@@ -747,11 +747,16 @@
              (d.note?'\r\n\r\nNote:\r\n'+d.note:'')+'\r\n\r\nMessage sent via the alfastate.sk contact form.';
     return 'mailto:'+RECIPIENT+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
-  function showFailure(d){
+  function showUncertain(){
+    status.className='show';
+    status.textContent='We could not confirm the delivery of your enquiry in time. It may still have been sent, so please do not resend it right away. If you do not hear from us, contact us at '+RECIPIENT+'.';
+  }
+  function showFailure(d,detail){
     status.className='show err';status.textContent='Your enquiry could not be sent automatically. ';
     var a=document.createElement('a');a.href=mailtoUrl(d);a.textContent='Send it from your e-mail application instead';
     a.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';
     status.appendChild(a);status.appendChild(document.createTextNode(' or write to '+RECIPIENT+'.'));
+    if(detail){var t=document.createElement('div');t.style.cssText='margin-top:8px;font-size:.78rem;opacity:.8';t.textContent='Technical detail: '+detail;status.appendChild(t);}
   }
 
   form.addEventListener('submit',function(e){
@@ -777,7 +782,7 @@
 
     btn.disabled=true;btn.textContent='Sending…';status.className='';
     var ctl=window.AbortController?new AbortController():null;
-    var timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
+    var timer=setTimeout(function(){if(ctl)ctl.abort();},45000);
 
     fetch(ENDPOINT,{
       method:'POST',
@@ -786,13 +791,13 @@
       signal:ctl?ctl.signal:undefined
     })
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
-      if(!r.ok||String(j.success)==='false')throw new Error('send failed');
+      if(!r.ok||String(j.success)==='false')throw new Error(j&&j.message?j.message:('HTTP '+r.status));
     });})
     .then(function(){
       form.reset();
       show('Thank you, '+d.first_name+'. Your enquiry has been sent and we will get back to you shortly.');
     })
-    .catch(function(){showFailure(d);})
+    .catch(function(err){if(window.console)console.error('Enquiry form:',err);if(err&&err.name==='AbortError'){showUncertain();return;}showFailure(d,err&&err.message?err.message:String(err));})
     .then(function(){clearTimeout(timer);btn.disabled=false;btn.textContent=btnText;});
   });
 })();
