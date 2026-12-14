@@ -595,7 +595,7 @@
         Registered office: <span class="todo">street and number</span>, 851 07 Bratislava, Slovakia<br>
         Registered in: <span class="todo">Commercial Register of …, section …, insert No. …</span><br>
         Contact person: Mgr. Branislav Sedláček, phone: 0915 451 745<br>
-        E-mail: <a href="mailto:info@alfastate.sk">info@alfastate.sk</a>
+        E-mail: <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>
       </p>
       <p style="margin-top:10px">Data protection officer: the controller has not appointed a data protection officer.</p>
 
@@ -649,7 +649,7 @@
         <li>delivery and installation partners, where needed to perform a contract,</li>
         <li>public authorities where required by law.</li>
       </ul>
-      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.sk">info@alfastate.sk</a>. The form does not store your data on this website. <span class="todo">Verify the operator, location and data processing terms of FormSubmit (or the provider you finally use) and complete them here.</span> Your data is subsequently processed by our e-mail provider.</p>
+      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. The form does not store your data on this website. <span class="todo">Verify the operator, location and data processing terms of FormSubmit (or the provider you finally use) and complete them here.</span> Your data is subsequently processed by our e-mail provider.</p>
       <p style="margin-top:10px">Images on this page are loaded from the content delivery network cdn.myshoptet.com (operated by Shoptet, a.s.). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the content (legitimate interest, Art. 6(1)(f) GDPR).</p>
       <p style="margin-top:10px">Photographs in the “Ideal locations” section are loaded from the image service images.unsplash.com (Unsplash, a Getty Images company). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the images (legitimate interest, Art. 6(1)(f) GDPR). No referrer information is sent.</p>
 
@@ -674,7 +674,7 @@
         <li>object to processing based on legitimate interest (Art. 21),</li>
         <li>withdraw consent at any time, without affecting the lawfulness of processing before withdrawal (Art. 7(3)).</li>
       </ul>
-      <p style="margin-top:10px">To exercise your rights, write to <a href="mailto:info@alfastate.sk">info@alfastate.sk</a>. You also have the right to lodge a complaint with the supervisory authority: Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27, <a href="https://dataprotection.gov.sk" target="_blank" rel="noopener">dataprotection.gov.sk</a>, or with the authority in your country of residence. You may also bring a complaint before a court.</p>
+      <p style="margin-top:10px">To exercise your rights, write to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. You also have the right to lodge a complaint with the supervisory authority: Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27, <a href="https://dataprotection.gov.sk" target="_blank" rel="noopener">dataprotection.gov.sk</a>, or with the authority in your country of residence. You may also bring a complaint before a court.</p>
     </div>
   </section>
 
@@ -722,7 +722,7 @@
    To use another provider or your own server, change ENDPOINT (and adjust the payload if needed),
    and update the Privacy Policy accordingly. */
 (function(){
-  var RECIPIENT='info@alfastate.sk';
+  var RECIPIENT='info@alfastate.eu', CONTACTS=RECIPIENT, MAIL_TO=RECIPIENT;
   var ENDPOINT='https://formsubmit.co/ajax/'+RECIPIENT;
   var form=document.getElementById('enquiry-form'), status=document.getElementById('form-status');
   var btn=form.querySelector('button[type=submit]'), btnText=btn.textContent;
@@ -745,17 +745,17 @@
              '\r\nType of cooperation: '+d.cooperation+
              '\r\nNo. of massage chairs interested in: '+d.chairs+'\r\nType of space: '+d.space_type+
              (d.note?'\r\n\r\nNote:\r\n'+d.note:'')+'\r\n\r\nMessage sent via the alfastate.sk contact form.';
-    return 'mailto:'+RECIPIENT+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    return 'mailto:'+MAIL_TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
   function showUncertain(){
     status.className='show';
-    status.textContent='We could not confirm the delivery of your enquiry in time. It may still have been sent, so please do not resend it right away. If you do not hear from us, contact us at '+RECIPIENT+'.';
+    status.textContent='We could not confirm the delivery of your enquiry in time. It may still have been sent, so please do not resend it right away. If you do not hear from us, contact us at '+CONTACTS+'.';
   }
   function showFailure(d,detail){
     status.className='show err';status.textContent='Your enquiry could not be sent automatically. ';
     var a=document.createElement('a');a.href=mailtoUrl(d);a.textContent='Send it from your e-mail application instead';
     a.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';
-    status.appendChild(a);status.appendChild(document.createTextNode(' or write to '+RECIPIENT+'.'));
+    status.appendChild(a);status.appendChild(document.createTextNode(' or write to '+CONTACTS+'.'));
     if(detail){var t=document.createElement('div');t.style.cssText='margin-top:8px;font-size:.78rem;opacity:.8';t.textContent='Technical detail: '+detail;status.appendChild(t);}
   }
 
