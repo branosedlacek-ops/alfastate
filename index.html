@@ -41,6 +41,10 @@
   nav a:hover{color:var(--gold-l)}
   .nav .btn{padding:10px 22px;font-size:.76rem}
   @media(max-width:900px){nav ul{display:none}}
+  .nav .btn{white-space:nowrap;flex-shrink:0}
+  .nav{gap:12px}
+  @media(max-width:480px){.nav{height:64px}.logo{font-size:1.2rem}.nav .btn{padding:9px 14px;font-size:.68rem;letter-spacing:.04em}}
+  @media(max-width:350px){.logo{font-size:1.05rem}.nav .btn{padding:8px 10px;font-size:.62rem;letter-spacing:.02em}}
 
   /* HERO */
   .hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;position:relative;
@@ -150,6 +154,9 @@
   .legal-page table{border-collapse:collapse;margin-top:14px;width:100%;max-width:860px;font-size:.92rem}
   .legal-page th,.legal-page td{border:1px solid var(--line);padding:10px 12px;text-align:left;color:#cfcac0;vertical-align:top}
   .legal-page th{background:var(--black3);color:var(--gold-l)}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .tbl-scroll table{min-width:560px}
+  html,body{overflow-x:hidden}
   .legal-page .updated{color:var(--muted);font-size:.85rem;margin-bottom:12px}
 
   /* ENQUIRY FORM */
@@ -179,6 +186,8 @@
   #form-status{margin-top:18px;font-size:.92rem;display:none;padding:14px 16px;border:1px solid var(--gold-d);background:rgba(201,162,75,.1);color:var(--gold-l)}
   #form-status.show{display:block}
   #form-status.err{border-color:#c4533c;background:rgba(196,83,60,.1);color:#f0a898}
+  #done-alert{margin:16px 0;font-size:.92rem;padding:14px 16px;border:1px solid #c4533c;background:rgba(196,83,60,.1);color:#f0a898;text-align:left}
+  #done-alert[hidden]{display:none}
 
   .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(201,162,75,.35);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:10px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -187,10 +196,6 @@
   #enquiry-done .tick{width:56px;height:56px;border-radius:50%;background:var(--gold-grad);color:#14110a;display:grid;place-items:center;font-size:1.8rem;font-weight:700;margin-bottom:18px}
   #enquiry-done h3{margin-bottom:8px}
   #enquiry-done .btn{background:none}
-  .done-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;padding:16px 18px;border:1px solid var(--gold-d);background:rgba(201,162,75,.08)}
-  .done-meta dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
-  .done-meta dd{font-family:Georgia,serif;font-size:1.15rem;color:var(--gold-l);word-break:break-word}
-  @media(max-width:520px){.done-meta{grid-template-columns:1fr}}
   #done-summary{list-style:none;margin:0 0 20px;display:grid;gap:8px;font-size:.92rem;color:#cfcac0}
   #done-summary li{display:flex;gap:10px;flex-wrap:wrap}
   #done-summary b{color:var(--muted);font-weight:600;min-width:150px}
@@ -598,14 +603,10 @@
 
       <div class="enquiry" id="enquiry-done" hidden tabindex="-1" role="status" aria-live="polite">
         <div class="tick" aria-hidden="true">✓</div>
-        <h3>Your enquiry has been sent</h3>
-        <p class="sub">Thank you, <span id="done-name"></span>. We have received your enquiry and will reply to <strong id="done-email" style="color:var(--ink)"></strong>.</p>
-        <dl class="done-meta">
-          <div><dt>Reference number</dt><dd id="done-ref"></dd></div>
-          <div><dt>Sent</dt><dd id="done-time"></dd></div>
-        </dl>
+        <h3>Thank you for your message</h3>
+        <p class="sub">Thank you, <span id="done-name"></span>. We will get back to you soon at <strong id="done-email" style="color:var(--ink)"></strong>.</p>
+        <div id="done-alert" hidden role="alert"></div>
         <ul id="done-summary"></ul>
-        <p class="sub">Please keep the reference number for your records and quote it in any further communication.</p>
         <button type="button" class="btn btn-line" id="done-again">Send another enquiry</button>
       </div>
     </div>
@@ -630,7 +631,7 @@
       <p style="margin-top:10px">Data protection officer: the controller has not appointed a data protection officer.</p>
 
       <h3>2. What data we process and why</h3>
-      <table>
+      <div class="tbl-scroll"><table>
         <thead><tr><th>Purpose</th><th>Data</th><th>Legal basis</th><th>Retention</th></tr></thead>
         <tbody>
           <tr>
@@ -664,7 +665,7 @@
             <td>Until withdrawal, at most as stated in the cookie settings</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <p style="margin-top:12px">Providing the data is voluntary. Without the data needed to reply to you, however, we cannot process your enquiry. We do not use automated decision-making or profiling that produces legal effects on you.</p>
 
       <h3>3. Recipients and processors</h3>
@@ -751,7 +752,7 @@
    to RECIPIENT – it must be confirmed once, otherwise messages are not delivered.
    To use another provider or your own server, change ENDPOINT (and adjust the payload if needed),
    and update the Privacy Policy accordingly.
-   UX: instant "sending" feedback, every enquiry gets a reference number (also in the e-mail subject),
+   UX: the thank-you message appears instantly; delivery happens in the background (with retries),
    and a confirmation panel is shown only after the service has confirmed acceptance. */
 (function(){
   var RECIPIENT='info@alfastate.eu';
@@ -763,11 +764,6 @@
 
   function setStatus(cls,node){status.className=cls||'';status.textContent='';if(node)status.appendChild(node);}
   function text(t){return document.createTextNode(t);}
-  function makeRef(){
-    var n=new Date(), p=function(x){return String(x).padStart(2,'0');};
-    var rnd=Math.random().toString(36).slice(2,6).toUpperCase();
-    return 'AL-'+String(n.getFullYear()).slice(2)+p(n.getMonth()+1)+p(n.getDate())+'-'+rnd;
-  }
   function collect(){
     return {
       first_name:form.first_name.value.trim(), last_name:form.last_name.value.trim(),
@@ -775,13 +771,13 @@
       chairs:form.chairs.value, space_type:form.space_type.value, note:form.note.value.trim()
     };
   }
-  function subjectFor(d,ref){return '['+ref+'] Enquiry: '+d.cooperation+' – chairs: '+d.chairs+', '+d.space_type;}
-  function mailtoUrl(d,ref){
-    var body='Reference: '+ref+'\r\nFirst name: '+d.first_name+'\r\nLast name: '+d.last_name+'\r\nE-mail: '+d.email+
+  function subjectFor(d){return 'Enquiry: '+d.cooperation+' – chairs: '+d.chairs+', '+d.space_type;}
+  function mailtoUrl(d){
+    var body='First name: '+d.first_name+'\r\nLast name: '+d.last_name+'\r\nE-mail: '+d.email+
              '\r\nType of cooperation: '+d.cooperation+
              '\r\nNo. of massage chairs interested in: '+d.chairs+'\r\nType of space: '+d.space_type+
              (d.note?'\r\n\r\nNote:\r\n'+d.note:'')+'\r\n\r\nMessage sent via the alfastate.sk contact form.';
-    return 'mailto:'+RECIPIENT+'?subject='+encodeURIComponent(subjectFor(d,ref))+'&body='+encodeURIComponent(body);
+    return 'mailto:'+RECIPIENT+'?subject='+encodeURIComponent(subjectFor(d))+'&body='+encodeURIComponent(body);
   }
 
   function sendingUi(on){
@@ -793,27 +789,32 @@
       setStatus('show',w);
     }
   }
-  function showFailure(d,ref,detail){
+  function showFailure(d,detail){
     var w=document.createElement('span');
     w.appendChild(text('Your enquiry could not be sent automatically. '));
-    var a=document.createElement('a');a.href=mailtoUrl(d,ref);a.textContent='Send it from your e-mail application instead';
+    var a=document.createElement('a');a.href=mailtoUrl(d);a.textContent='Send it from your e-mail application instead';
     a.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';
-    w.appendChild(a);w.appendChild(text(' or write to '+RECIPIENT+' and quote reference '+ref+'.'));
+    w.appendChild(a);w.appendChild(text(' or write to '+RECIPIENT+'.'));
     if(detail){var t=document.createElement('div');t.style.cssText='margin-top:8px;font-size:.78rem;opacity:.8';t.textContent='Technical detail: '+detail;w.appendChild(t);}
     setStatus('show err',w);
   }
-  function showUncertain(ref){
-    setStatus('show',text('We could not confirm the delivery of your enquiry in time. It may still have been sent, so please do not resend it right away. If you do not hear from us, contact us at '+RECIPIENT+' and quote reference '+ref+'.'));
+  var pending=0;
+  window.addEventListener('beforeunload',function(e){if(pending>0){e.preventDefault();e.returnValue='';}});
+  function showLateFailure(d){
+    var al=document.getElementById('done-alert');al.textContent='';al.className='show err';al.hidden=false;
+    al.appendChild(text('Sorry – we could not deliver your enquiry automatically. '));
+    var a=document.createElement('a');a.href=mailtoUrl(d);a.textContent='Send it from your e-mail application';
+    a.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';
+    al.appendChild(a);al.appendChild(text(' or write to '+RECIPIENT+'.'));
   }
-  function showDone(d,ref){
+  function showDone(d){
     document.getElementById('done-name').textContent=d.first_name;
     document.getElementById('done-email').textContent=d.email;
-    document.getElementById('done-ref').textContent=ref;
-    document.getElementById('done-time').textContent=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
     var ul=document.getElementById('done-summary');ul.textContent='';
     [['Type of cooperation',d.cooperation],['No. of chairs',d.chairs],['Type of space',d.space_type]].concat(d.note?[['Note',d.note]]:[]).forEach(function(r){
       var li=document.createElement('li'),b=document.createElement('b');b.textContent=r[0];li.appendChild(b);li.appendChild(text(r[1]));ul.appendChild(li);
     });
+    var al=document.getElementById('done-alert');al.hidden=true;al.textContent='';
     form.hidden=true;done.hidden=false;
     try{done.scrollIntoView({behavior:'smooth',block:'center'});done.focus({preventScroll:true});}catch(e){}
   }
@@ -826,41 +827,46 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!form.checkValidity()){form.reportValidity();return;}
-    var d=collect(), ref=makeRef();
+    var d=collect();
 
     /* honeypot: bots fill the hidden field – pretend success and send nothing */
-    if(form._honey.value){showDone(d,ref);return;}
+    if(form._honey.value){showDone(d);return;}
 
     var payload={
-      reference:ref, name:d.first_name+' '+d.last_name,
+      name:d.first_name+' '+d.last_name,
       first_name:d.first_name, last_name:d.last_name, email:d.email,
       cooperation:d.cooperation, chairs_interested_in:d.chairs, space_type:d.space_type, note:d.note||'–',
-      _subject:subjectFor(d,ref), _replyto:d.email, _template:'table', _captcha:'false'
+      _subject:subjectFor(d), _replyto:d.email, _template:'table', _captcha:'false'
     };
 
-    sendingUi(true);                               /* instant feedback */
-    var slow=setTimeout(function(){
-      setStatus('show',text('Still sending – the e-mail service is slower than usual. Please keep this page open, your enquiry has not been lost.'));
-    },8000);
-    var ctl=window.AbortController?new AbortController():null;
-    var timer=setTimeout(function(){if(ctl)ctl.abort();},TIMEOUT_MS);
-
-    fetch(ENDPOINT,{
-      method:'POST', keepalive:true,
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(payload), signal:ctl?ctl.signal:undefined
-    })
-    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
-      if(!r.ok||String(j.success)==='false')throw new Error(j&&j.message?j.message:('HTTP '+r.status));
-    });})
-    .then(function(){sendingUi(false);setStatus('');showDone(d,ref);})
-    .catch(function(err){
-      if(window.console)console.error('Enquiry form:',err);
-      sendingUi(false);
-      if(err&&err.name==='AbortError'){showUncertain(ref);return;}
-      showFailure(d,ref,err&&err.message?err.message:String(err));
-    })
-    .then(function(){clearTimeout(timer);clearTimeout(slow);});
+    /* optimistic UI: show the thank-you at once, deliver in the background (retrying), warn only if delivery finally fails */
+    showDone(d);
+    pending++;
+    var tries=0;
+    function attempt(){
+      tries++;
+      var ctl=window.AbortController?new AbortController():null;
+      var timer=setTimeout(function(){if(ctl)ctl.abort();},TIMEOUT_MS);
+      fetch(ENDPOINT,{
+        method:'POST', keepalive:true,
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload), signal:ctl?ctl.signal:undefined
+      })
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok||String(j.success)==='false')throw new Error(j&&j.message?j.message:('HTTP '+r.status));
+      });})
+      .then(function(){clearTimeout(timer);pending--;})
+      .catch(function(err){
+        clearTimeout(timer);
+        if(window.console)console.error('Enquiry form (try '+tries+'):',err);
+        /* an aborted request may still have been delivered, so it is not retried (avoids duplicates) */
+        if(err&&err.name!=='AbortError'&&tries<3){setTimeout(attempt,3000*tries);return;}
+        pending--;
+        if(err&&err.name==='AbortError')return;   /* most likely delivered, only the answer was slow */
+        showLateFailure(d);
+      });
+    }
+    attempt();
   });
 })();
 </script>
