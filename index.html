@@ -670,7 +670,7 @@
 
       <h3>5. Cookies and local storage</h3>
       <p>By default this website does <strong>not</strong> use any analytics or advertising cookies. It only stores one entry in your browser's local storage (<code>alfastate_cookie_consent</code>) to remember your cookie choice. This storage is strictly necessary for the website to respect your choice and does not require consent. Optional categories are loaded only after you actively allow them, and you can change or withdraw your choice at any time using “Cookie settings” in the footer.</p>
-      <p style="margin-top:10px"><strong>Analytics (Google Analytics 4).</strong> If you allow “Analytics”, we load the Google tag of Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). It sets cookies (e.g. <code>_ga</code>, <code>_ga_*</code>) and measures how the website is used – pages viewed, approximate location, device and browser type, and the source of your visit. We use this only to improve the website; the legal basis is your consent (Art. 6(1)(a) GDPR and § 109(8) of the Electronic Communications Act). IP addresses are not stored in Google Analytics 4 logs. Analytics data is kept for the retention period configured in our Google Analytics property (2 to 14 months). Google may transfer data to the USA and other third countries; Google relies on the EU–US Data Privacy Framework and standard contractual clauses.</p>
+      <p style="margin-top:10px"><strong>Analytics (Google Analytics 4).</strong> If you allow “Analytics”, we load the Google Tag Manager and Google Analytics tag of Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). It sets cookies (e.g. <code>_ga</code>, <code>_ga_*</code>) and measures how the website is used – pages viewed, approximate location, device and browser type, and the source of your visit. We use this only to improve the website; the legal basis is your consent (Art. 6(1)(a) GDPR and § 109(8) of the Electronic Communications Act). IP addresses are not stored in Google Analytics 4 logs. Analytics data is kept for the retention period configured in our Google Analytics property (2 to 14 months). Google may transfer data to the USA and other third countries; Google relies on the EU–US Data Privacy Framework and standard contractual clauses.</p>
       <p style="margin-top:10px"><strong>Marketing (Google advertising features).</strong> If you also allow “Marketing”, Google may use the data for advertising measurement and personalised advertising (cookies such as <code>_gcl_*</code>). The legal basis is your consent. Without your consent these features stay switched off.</p>
       <p style="margin-top:10px">You can withdraw your consent at any time with “Cookie settings”; withdrawal does not affect the lawfulness of processing before it. Cookies set earlier are deleted when you withdraw.</p>
 
@@ -898,14 +898,20 @@
   function write(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
   function remove(){try{localStorage.removeItem(KEY);}catch(e){}}
 
-  /* Google tag (GA4). Measurement ID of the GA4 property (Google Analytics > Admin > Data streams).
-     The tag is loaded ONLY after the visitor allows "Analytics"; "Marketing" additionally allows Google's advertising storage. */
-  var GA_ID='G-31P6CK997Q';
+  /* Google Tag Manager container (GA4 is configured inside it). The container is loaded ONLY after the visitor
+     allows "Analytics"; "Marketing" additionally grants Google's advertising storage (Consent Mode v2).
+     In Tag Manager, set the GA4 tag to fire on "All Pages" (do NOT add the GA4 snippet to this page as well). */
+  var GTM_ID='GTM-WFX2W8VB', GA_ID='G-31P6CK997Q';
   var gaLoaded=false;
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
-  function gaOn(){return GA_ID.indexOf('XXXX')<0;}
-  function loadScript(src){var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s);}
+  function gaOn(){return GTM_ID.indexOf('XXXX')<0;}
+  function loadGtm(){
+    dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(GTM_ID);
+    document.head.appendChild(s);
+  }
   function consentState(c){
     return {analytics_storage:c.analytics?'granted':'denied',
             ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'};
@@ -926,9 +932,7 @@
       window['ga-disable-'+GA_ID]=false;
       gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       gtag('consent','update',consentState(c));
-      gtag('js',new Date());
-      gtag('config',GA_ID,{anonymize_ip:true});
-      loadScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID));
+      loadGtm();
     }else if(gaLoaded){
       gtag('consent','update',consentState(c));
       if(!c.analytics){window['ga-disable-'+GA_ID]=true;clearGaCookies();}
