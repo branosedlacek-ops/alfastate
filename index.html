@@ -143,7 +143,9 @@
   footer .legal a:hover,footer .legal button:hover{color:var(--gold-l)}
 
   /* LEGAL / GDPR */
-  .legal-page{background:var(--black2);border-top:1px solid var(--line)}
+  .legal-page{display:none;background:var(--black2);border-top:1px solid var(--line);scroll-margin-top:74px}
+  .legal-page:target{display:block}
+  .legal-back{display:inline-block;margin-bottom:22px;font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
   .legal-page h2{margin-bottom:8px}
   .legal-page h3{font-size:1.25rem;margin:36px 0 10px;color:var(--gold-l)}
   .legal-page p,.legal-page li{color:#cfcac0;max-width:860px;font-size:.98rem}
@@ -615,6 +617,7 @@
   <!-- PRIVACY POLICY (GDPR) -->
   <section id="privacy" class="legal-page">
     <div class="wrap">
+      <a href="#top" class="legal-back">← Back to website</a><br>
       <span class="eyebrow">Legal</span>
       <h2>Privacy Policy</h2>
       <p class="updated">Last updated: 2 December 2026</p>
@@ -622,9 +625,9 @@
 
       <h3>1. Controller</h3>
       <p>
-        <strong>Livero Slovakia, s.r.o.</strong>, Reg. No. (IČO): 53 554 388, VAT ID (DIČ / IČ DPH): <span class="todo">to be completed</span><br>
-        Registered office: <span class="todo">street and number</span>, 851 07 Bratislava, Slovakia<br>
-        Registered in: <span class="todo">Commercial Register of …, section …, insert No. …</span><br>
+        <strong>Livero Slovakia, s.r.o.</strong>, Reg. No. (IČO): 53 554 388, Tax ID (DIČ): 2121408498 (not a VAT payer)<br>
+        Registered office: Zuzany Chalupovej 10A, 851 07 Bratislava, Slovakia<br>
+        Registered in: Commercial Register of the Municipal Court Bratislava III, section Sro, insert No. 150086/B<br>
         Contact person: Mgr. Branislav Sedláček, phone: 0915 451 745<br>
         E-mail: <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>
       </p>
@@ -656,7 +659,7 @@
             <td>Technical operation and security of the website (server logs kept by the hosting provider)</td>
             <td>IP address, date and time of access, browser type, requested page</td>
             <td>Art. 6(1)(f) GDPR – legitimate interest in secure and stable operation of the website</td>
-            <td>Typically up to <span class="todo">30</span> days</td>
+            <td>Determined by the hosting provider (GitHub); we have no access to these logs</td>
           </tr>
           <tr>
             <td>Optional analytics / marketing (only if added to this website)</td>
@@ -672,22 +675,22 @@
       <p>Your data may be disclosed only to providers acting on our behalf under a data processing agreement (Art. 28 GDPR), for example:</p>
       <ul>
         <li>FormSubmit (formsubmit.co) – transmission of contact form messages to our e-mail,</li>
-        <li>Supabase, Inc. (supabase.com) – database in which contact form enquiries are stored; data centre region: <span class="todo">EU region you choose, e.g. Frankfurt</span>,</li>
+        <li>Supabase, Inc. (supabase.com) – database in which contact form enquiries are stored; data centre in the European Union,</li>
         <li>Shoptet a.s., Prague, Czech Republic (Reg. No. 28935675) – e-shop platform, payment processing and e-mailing service,</li>
         <li>Toptrans, Praha 10 – Hostivař – shipping and delivery of goods,</li>
         <li>Favi a.s., Prague – further recipient of customer data,</li>
-        <li>web hosting provider of this website: <span class="todo">name of the provider</span>,</li>
+        <li>GitHub, Inc. (USA, a Microsoft company) – web hosting of this website (GitHub Pages),</li>
         <li>accounting, legal and IT service providers,</li>
         <li>delivery and installation partners, where needed to perform a contract,</li>
         <li>public authorities where required by law.</li>
       </ul>
-      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. The enquiry is first saved in our database (Supabase) so that it is not lost, and an e-mail notification is then sent via FormSubmit. This website itself does not store your data. <span class="todo">Verify the operator, location and data processing terms of FormSubmit (or the provider you finally use) and complete them here.</span> Your data is subsequently processed by our e-mail provider.</p>
+      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. The enquiry is first saved in our database (Supabase) so that it is not lost, and an e-mail notification is then sent via FormSubmit. This website itself does not store your data. Your data is subsequently processed by our e-mail provider.</p>
       <p style="margin-top:10px">Images on this page are loaded from the content delivery network cdn.myshoptet.com (operated by Shoptet, a.s.). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the content (legitimate interest, Art. 6(1)(f) GDPR).</p>
       <p style="margin-top:10px">Photographs in the “Ideal locations” section are loaded from the image service images.unsplash.com (Unsplash, a Getty Images company). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the images (legitimate interest, Art. 6(1)(f) GDPR). No referrer information is sent.</p>
 
 
       <h3>4. Transfers outside the EU/EEA</h3>
-      <p>We aim to process your personal data within the European Union. Please note, however, that (i) our database provider Supabase, Inc. is a US company, so access from outside the EU cannot be fully excluded even though the data is stored in an EU data centre, (ii) the location of the servers of the e-mail notification service FormSubmit is not published by its operator (see section 3), and (iii) loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your browser transmits your IP address and browser information. Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
+      <p>We aim to process your personal data within the European Union. Please note, however, that (i) our database provider Supabase, Inc. is a US company, so access from outside the EU cannot be fully excluded even though the data is stored in an EU data centre, (ii) the website is hosted by GitHub, Inc. in the USA, which receives your IP address and browser information when you visit the site, (iii) the location of the servers of the e-mail notification service FormSubmit is not published by its operator (see section 3), and (iv) loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your browser transmits your IP address and browser information. Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
 
       <h3>5. Cookies and local storage</h3>
       <p>This website does <strong>not</strong> use advertising or analytics cookies by default. It only stores one entry in your browser's local storage (<code>alfastate_cookie_consent</code>) to remember your cookie choice. This storage is strictly necessary for the website to respect your choice and does not require consent. Any optional category is loaded only after you actively allow it, and you can change or withdraw your choice at any time using “Cookie settings” in the footer.</p>
@@ -896,6 +899,14 @@
     }
     attempt();
   });
+})();
+</script>
+
+<script>
+/* Privacy Policy is hidden until its link (#privacy) is opened; scroll to it once it is displayed */
+(function(){
+  function go(){if(location.hash==='#privacy'){var el=document.getElementById('privacy');if(el)setTimeout(function(){el.scrollIntoView();},30);}}
+  window.addEventListener('hashchange',go);go();
 })();
 </script>
 
