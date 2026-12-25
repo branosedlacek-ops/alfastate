@@ -638,7 +638,7 @@
             <td>Answering business enquiries sent by e-mail or via the contact form (offers for purchase or rental of massage chairs, offers of premises)</td>
             <td>Name, company, e-mail address, phone number and any information you include in your message</td>
             <td>Art. 6(1)(b) GDPR – steps taken at your request prior to entering into a contract; Art. 6(1)(f) – our legitimate interest in handling business correspondence</td>
-            <td>Up to 2 years after the last communication</td>
+            <td>Up to 2 years after the last communication (this also applies to the copy of the enquiry in our database)</td>
           </tr>
           <tr>
             <td>Contract performance, invoicing and accounting (if we conclude a contract)</td>
@@ -672,6 +672,7 @@
       <p>Your data may be disclosed only to providers acting on our behalf under a data processing agreement (Art. 28 GDPR), for example:</p>
       <ul>
         <li>FormSubmit (formsubmit.co) – transmission of contact form messages to our e-mail,</li>
+        <li>Supabase, Inc. (supabase.com) – database in which contact form enquiries are stored; data centre region: <span class="todo">EU region you choose, e.g. Frankfurt</span>,</li>
         <li>Shoptet a.s., Prague, Czech Republic (Reg. No. 28935675) – e-shop platform, payment processing and e-mailing service,</li>
         <li>Toptrans, Praha 10 – Hostivař – shipping and delivery of goods,</li>
         <li>Favi a.s., Prague – further recipient of customer data,</li>
@@ -680,13 +681,13 @@
         <li>delivery and installation partners, where needed to perform a contract,</li>
         <li>public authorities where required by law.</li>
       </ul>
-      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. The form does not store your data on this website. <span class="todo">Verify the operator, location and data processing terms of FormSubmit (or the provider you finally use) and complete them here.</span> Your data is subsequently processed by our e-mail provider.</p>
+      <p style="margin-top:10px">When you submit the contact form, the data you enter is transmitted over an encrypted connection to the form-to-e-mail service FormSubmit (formsubmit.co), which forwards it by e-mail to <a href="mailto:info@alfastate.eu">info@alfastate.eu</a>. The enquiry is first saved in our database (Supabase) so that it is not lost, and an e-mail notification is then sent via FormSubmit. This website itself does not store your data. <span class="todo">Verify the operator, location and data processing terms of FormSubmit (or the provider you finally use) and complete them here.</span> Your data is subsequently processed by our e-mail provider.</p>
       <p style="margin-top:10px">Images on this page are loaded from the content delivery network cdn.myshoptet.com (operated by Shoptet, a.s.). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the content (legitimate interest, Art. 6(1)(f) GDPR).</p>
       <p style="margin-top:10px">Photographs in the “Ideal locations” section are loaded from the image service images.unsplash.com (Unsplash, a Getty Images company). When the page loads, your IP address and browser information are therefore transmitted to that provider, which is necessary to display the images (legitimate interest, Art. 6(1)(f) GDPR). No referrer information is sent.</p>
 
 
       <h3>4. Transfers outside the EU/EEA</h3>
-      <p>We process your personal data only within the European Union and do not transfer it to third countries. Please note that loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your IP address and browser information are transmitted by your browser, and that the location of the servers of the contact form service FormSubmit is not published by its operator (see section 3). Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
+      <p>We aim to process your personal data within the European Union. Please note, however, that (i) our database provider Supabase, Inc. is a US company, so access from outside the EU cannot be fully excluded even though the data is stored in an EU data centre, (ii) the location of the servers of the e-mail notification service FormSubmit is not published by its operator (see section 3), and (iii) loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your browser transmits your IP address and browser information. Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
 
       <h3>5. Cookies and local storage</h3>
       <p>This website does <strong>not</strong> use advertising or analytics cookies by default. It only stores one entry in your browser's local storage (<code>alfastate_cookie_consent</code>) to remember your cookie choice. This storage is strictly necessary for the website to respect your choice and does not require consent. Any optional category is loaded only after you actively allow it, and you can change or withdraw your choice at any time using “Cookie settings” in the footer.</p>
@@ -758,6 +759,12 @@
   var RECIPIENT='info@alfastate.eu';
   var ENDPOINT='https://formsubmit.co/ajax/'+RECIPIENT;
   var TIMEOUT_MS=45000;
+  /* Internal database (Supabase). Fill in after running supabase-setup.sql. The publishable (anon) key is meant to be public –
+     the database only allows adding new enquiries, not reading, changing or deleting them. While the values below are
+     not filled in, the form works with FormSubmit only. */
+  var SUPABASE_URL='https://gugabehkvctbfpnezojg.supabase.co';
+  var SUPABASE_KEY='sb_publishable_bDpLYDWMKmOqGZl4IBcHsg_xqrvCASq';
+  var DB_ON=SUPABASE_URL.indexOf('YOUR-')<0&&SUPABASE_KEY.indexOf('YOUR-')<0;
   var form=document.getElementById('enquiry-form'), fields=document.getElementById('form-fields'),
       status=document.getElementById('form-status'), done=document.getElementById('enquiry-done'),
       btn=form.querySelector('button[type=submit]'), btnText=btn.textContent;
@@ -772,6 +779,12 @@
     };
   }
   function subjectFor(d){return 'Enquiry: '+d.cooperation+' – chairs: '+d.chairs+', '+d.space_type;}
+  function newId(){
+    try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+    var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+    var h=Array.prototype.map.call(b,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
   function mailtoUrl(d){
     var body='First name: '+d.first_name+'\r\nLast name: '+d.last_name+'\r\nE-mail: '+d.email+
              '\r\nType of cooperation: '+d.cooperation+
@@ -839,8 +852,23 @@
       _subject:subjectFor(d), _replyto:d.email, _template:'table', _captcha:'false'
     };
 
-    /* optimistic UI: show the thank-you at once, deliver in the background (retrying), warn only if delivery finally fails */
+    /* optimistic UI: show the thank-you at once; in the background the enquiry is first saved to our database,
+       then e-mailed via FormSubmit (with retries). The customer is warned only if BOTH ways fail. */
     showDone(d);
+    var id=newId();
+    function dbHeaders(){var h={'Content-Type':'application/json','apikey':SUPABASE_KEY};if(SUPABASE_KEY.indexOf('sb_')!==0)h['Authorization']='Bearer '+SUPABASE_KEY;return h;}   /* new sb_publishable_ keys go in apikey only */
+    function dbCall(path,body,prefer){
+      var h=dbHeaders();if(prefer)h['Prefer']=prefer;
+      return fetch(SUPABASE_URL+'/rest/v1/'+path,{method:'POST',keepalive:true,headers:h,body:JSON.stringify(body)})
+        .then(function(r){if(!r.ok)throw new Error('DB HTTP '+r.status);});
+    }
+    pending++;
+    var dbReady=!DB_ON?Promise.resolve(false):dbCall('enquiries',{
+      id:id, first_name:d.first_name, last_name:d.last_name, email:d.email, cooperation:d.cooperation,
+      chairs:d.chairs, space_type:d.space_type, note:d.note||null, consent:true
+    },'return=minimal').then(function(){return true;},function(err){if(window.console)console.error('Enquiry DB:',err);return false;})
+    .then(function(ok){pending--;return ok;});
+    function markStatus(st){dbReady.then(function(ok){if(ok)dbCall('rpc/set_enquiry_status',{p_id:id,p_status:st}).catch(function(){});});}
     pending++;
     var tries=0;
     function attempt(){
@@ -855,7 +883,7 @@
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
         if(!r.ok||String(j.success)==='false')throw new Error(j&&j.message?j.message:('HTTP '+r.status));
       });})
-      .then(function(){clearTimeout(timer);pending--;})
+      .then(function(){clearTimeout(timer);pending--;markStatus('sent');})
       .catch(function(err){
         clearTimeout(timer);
         if(window.console)console.error('Enquiry form (try '+tries+'):',err);
@@ -863,7 +891,7 @@
         if(err&&err.name!=='AbortError'&&tries<3){setTimeout(attempt,3000*tries);return;}
         pending--;
         if(err&&err.name==='AbortError')return;   /* most likely delivered, only the answer was slow */
-        showLateFailure(d);
+        dbReady.then(function(ok){if(ok)markStatus('failed');else showLateFailure(d);});   /* saved in DB = not lost */
       });
     }
     attempt();
