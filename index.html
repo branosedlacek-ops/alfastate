@@ -619,6 +619,12 @@
             <td>During delivery and for 2 years after the last delivery or service; accounting and tax documents for the statutory retention periods (generally 10 years)</td>
           </tr>
           <tr>
+            <td>Website analytics and advertising measurement (only with your consent in the cookie settings)</td>
+            <td>Online identifiers (cookie IDs), pages visited, approximate location, device and browser data</td>
+            <td>Art. 6(1)(a) GDPR – consent</td>
+            <td>2 to 14 months (set in Google Analytics), or until you withdraw your consent</td>
+          </tr>
+          <tr>
             <td>Direct marketing (e-mail) to customers who purchased goods or services from us and have not opted out</td>
             <td>Name, e-mail address, purchase history</td>
             <td>Art. 6(1)(f) GDPR – our legitimate interest in direct marketing to existing customers; you can object at any time by e-mail</td>
@@ -644,6 +650,7 @@
       <p>Your data may be disclosed only to providers acting on our behalf under a data processing agreement (Art. 28 GDPR), for example:</p>
       <ul>
         <li>FormSubmit (formsubmit.co) – transmission of contact form messages to our e-mail,</li>
+        <li>Google Ireland Limited – web analytics and advertising measurement (only with your consent),</li>
         <li>Supabase, Inc. (supabase.com) – database in which contact form enquiries are stored; data centre in the European Union,</li>
         <li>Shoptet a.s., Prague, Czech Republic (Reg. No. 28935675) – e-shop platform, payment processing and e-mailing service,</li>
         <li>Toptrans, Praha 10 – Hostivař – shipping and delivery of goods,</li>
@@ -659,10 +666,13 @@
 
 
       <h3>4. Transfers outside the EU/EEA</h3>
-      <p>We aim to process your personal data within the European Union. Please note, however, that (i) our database provider Supabase, Inc. is a US company, so access from outside the EU cannot be fully excluded even though the data is stored in an EU data centre, (ii) the website is hosted by GitHub, Inc. in the USA, which receives your IP address and browser information when you visit the site, (iii) the location of the servers of the e-mail notification service FormSubmit is not published by its operator (see section 3), and (iv) loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your browser transmits your IP address and browser information. Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
+      <p>We aim to process your personal data within the European Union. Please note, however, that (i) our database provider Supabase, Inc. is a US company, so access from outside the EU cannot be fully excluded even though the data is stored in an EU data centre, (ii) the website is hosted by GitHub, Inc. in the USA, which receives your IP address and browser information when you visit the site, (iii) the location of the servers of the e-mail notification service FormSubmit is not published by its operator (see section 3), (iv) Google (Google Analytics / advertising features, only with your consent) may transfer data to the USA, and (v) loading photographs from images.unsplash.com may involve servers outside the EU/EEA, to which your browser transmits your IP address and browser information. Where such a transfer takes place, it relies on an adequacy decision of the European Commission or appropriate safeguards (e.g. standard contractual clauses) under Chapter V GDPR.</p>
 
       <h3>5. Cookies and local storage</h3>
-      <p>This website does <strong>not</strong> use advertising or analytics cookies by default. It only stores one entry in your browser's local storage (<code>alfastate_cookie_consent</code>) to remember your cookie choice. This storage is strictly necessary for the website to respect your choice and does not require consent. Any optional category is loaded only after you actively allow it, and you can change or withdraw your choice at any time using “Cookie settings” in the footer.</p>
+      <p>By default this website does <strong>not</strong> use any analytics or advertising cookies. It only stores one entry in your browser's local storage (<code>alfastate_cookie_consent</code>) to remember your cookie choice. This storage is strictly necessary for the website to respect your choice and does not require consent. Optional categories are loaded only after you actively allow them, and you can change or withdraw your choice at any time using “Cookie settings” in the footer.</p>
+      <p style="margin-top:10px"><strong>Analytics (Google Analytics 4).</strong> If you allow “Analytics”, we load the Google tag of Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). It sets cookies (e.g. <code>_ga</code>, <code>_ga_*</code>) and measures how the website is used – pages viewed, approximate location, device and browser type, and the source of your visit. We use this only to improve the website; the legal basis is your consent (Art. 6(1)(a) GDPR and § 109(8) of the Electronic Communications Act). IP addresses are not stored in Google Analytics 4 logs. Analytics data is kept for the retention period configured in our Google Analytics property (2 to 14 months). Google may transfer data to the USA and other third countries; Google relies on the EU–US Data Privacy Framework and standard contractual clauses.</p>
+      <p style="margin-top:10px"><strong>Marketing (Google advertising features).</strong> If you also allow “Marketing”, Google may use the data for advertising measurement and personalised advertising (cookies such as <code>_gcl_*</code>). The legal basis is your consent. Without your consent these features stay switched off.</p>
+      <p style="margin-top:10px">You can withdraw your consent at any time with “Cookie settings”; withdrawal does not affect the lawfulness of processing before it. Cookies set earlier are deleted when you withdraw.</p>
 
       <h3>6. External links</h3>
       <p>This page links to our e-shop (alfastate.sk), Facebook and Instagram. Once you follow such a link, the privacy policy of the relevant operator applies. No data is sent to these services merely by displaying this page.</p>
@@ -707,8 +717,8 @@
   <p id="cc-text">We only use what is necessary to run this website. Optional analytics and marketing tools are switched off unless you allow them. You can change your choice at any time. See our <a href="#privacy">Privacy Policy</a>.</p>
   <div class="cc-cats">
     <label class="cc-cat"><input type="checkbox" checked disabled><span><strong>Necessary</strong> – remembers your cookie choice. Always active.</span></label>
-    <label class="cc-cat"><input type="checkbox" id="cc-analytics"><span><strong>Analytics</strong> – anonymous statistics about website use (currently not in use).</span></label>
-    <label class="cc-cat"><input type="checkbox" id="cc-marketing"><span><strong>Marketing</strong> – personalised advertising and remarketing (currently not in use).</span></label>
+    <label class="cc-cat"><input type="checkbox" id="cc-analytics"><span><strong>Analytics</strong> – statistics about website use (Google Analytics).</span></label>
+    <label class="cc-cat"><input type="checkbox" id="cc-marketing"><span><strong>Marketing</strong> – personalised advertising and remarketing (Google advertising features).</span></label>
   </div>
   <div class="cc-actions">
     <button type="button" class="btn btn-line" id="cc-reject">Reject all</button>
@@ -888,12 +898,41 @@
   function write(c){try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
   function remove(){try{localStorage.removeItem(KEY);}catch(e){}}
 
-  /* Load optional scripts ONLY after consent. Add your tools here, e.g.:
-     if(c.analytics){ loadScript('https://example.com/analytics.js'); }  */
+  /* Google tag (GA4). Replace G-31P6CK997Q with your Measurement ID (Google Analytics > Admin > Data streams).
+     The tag is loaded ONLY after the visitor allows "Analytics"; "Marketing" additionally allows Google's advertising storage. */
+  var GA_ID='G-31P6CK997Q';
+  var gaLoaded=false;
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  function gaOn(){return GA_ID.indexOf('XXXX')<0;}
   function loadScript(src){var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s);}
+  function consentState(c){
+    return {analytics_storage:c.analytics?'granted':'denied',
+            ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'};
+  }
+  function clearGaCookies(){
+    var host=location.hostname.split('.'),doms=['',location.hostname,'.'+host.slice(-2).join('.')];
+    document.cookie.split(';').forEach(function(k){
+      var n=k.split('=')[0].trim();
+      if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n==='_gat'||n.indexOf('_gcl_')===0){
+        doms.forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'');});
+      }
+    });
+  }
   function apply(c){
-    if(c.analytics){ /* loadScript('...analytics script URL...'); */ }
-    if(c.marketing){ /* loadScript('...marketing script URL...'); */ }
+    if(!gaOn())return;
+    if(c.analytics&&!gaLoaded){
+      gaLoaded=true;
+      window['ga-disable-'+GA_ID]=false;
+      gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      gtag('consent','update',consentState(c));
+      gtag('js',new Date());
+      gtag('config',GA_ID,{anonymize_ip:true});
+      loadScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID));
+    }else if(gaLoaded){
+      gtag('consent','update',consentState(c));
+      if(!c.analytics){window['ga-disable-'+GA_ID]=true;clearGaCookies();}
+    }
   }
 
   function save(a,m){
